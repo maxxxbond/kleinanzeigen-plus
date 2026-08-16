@@ -1,4 +1,4 @@
-import { getState, addNegativeKeyword, removeNegativeKeyword, setHideCommercial } from './storage';
+import { getState, addNegativeKeyword, removeNegativeKeyword, setHideCommercial, setOnlyReducedPrice } from './storage';
 import { processExistingAds } from './filter';
 
 export function initUI(): void {
@@ -18,6 +18,11 @@ export function initUI(): void {
         <input type="checkbox" id="ka-hide-commercial" />
         <span class="ka-filter-toggle-slider"></span>
         <span class="ka-filter-toggle-label">Hide Pro/Top Ads</span>
+      </label>
+      <label class="ka-filter-toggle" style="margin-left: 12px;">
+        <input type="checkbox" id="ka-only-reduced" />
+        <span class="ka-filter-toggle-slider"></span>
+        <span class="ka-filter-toggle-label">Only Reduced Price</span>
       </label>
     </div>
     <div class="ka-filter-input-group">
@@ -45,11 +50,19 @@ function bindUIEvents(): void {
   const input = document.getElementById('ka-neg-keyword-input') as HTMLInputElement;
   const btn = document.getElementById('ka-add-btn') as HTMLButtonElement;
   const hideToggle = document.getElementById('ka-hide-commercial') as HTMLInputElement;
+  const reducedToggle = document.getElementById('ka-only-reduced') as HTMLInputElement;
 
   if (hideToggle) {
     hideToggle.checked = getState().hideCommercial;
     hideToggle.addEventListener('change', (e) => {
       setHideCommercial((e.target as HTMLInputElement).checked);
+    });
+  }
+
+  if (reducedToggle) {
+    reducedToggle.checked = getState().onlyReducedPrice;
+    reducedToggle.addEventListener('change', (e) => {
+      setOnlyReducedPrice((e.target as HTMLInputElement).checked);
     });
   }
 

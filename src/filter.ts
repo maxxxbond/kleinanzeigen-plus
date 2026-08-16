@@ -107,6 +107,16 @@ export function isCommercialOrTopAd(ad: HTMLElement): boolean {
 }
 
 /**
+ * Checks if an ad element has a reduced price
+ */
+export function isReducedPrice(ad: HTMLElement): boolean {
+  const selector = SELECTORS.REDUCED_PRICE_INDICATORS.join(', ');
+  // Search the entire ad card for the old price indicator, rather than a specific sub-container
+  // to avoid missing it if the DOM structure varies.
+  return ad.querySelector(selector) !== null;
+}
+
+/**
  * Collapses and completely hides an ad from the DOM layout
  */
 export function hideElement(el: HTMLElement): void {
@@ -168,6 +178,12 @@ export function evaluateAd(ad: HTMLElement): AdEvaluationResult {
   if (state.hideCommercial && isCommercialOrTopAd(ad)) {
     hideElement(ad);
     return { isFiltered: true, reason: 'commercial' };
+  }
+
+  // 2. Only Reduced Price Filter
+  if (state.onlyReducedPrice && !isReducedPrice(ad)) {
+    hideElement(ad);
+    return { isFiltered: true, reason: 'not_reduced' };
   }
 
   // 2. Negative Keyword Filter (scans full text of the listing)

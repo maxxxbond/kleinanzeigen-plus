@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-08-17
+
+### Added
+- **Only Reduced Price Filter**: Added a new UI toggle to strictly filter out any ad that doesn't have a reduced price indicator, making it easier to hunt for deals. Identifies old price styling including text-strike, semantic tags, and line-through classes.
+
 ## [1.0.0] - 2026-08-16
 
 ### Added

@@ -54,7 +54,26 @@ export const SELECTORS = {
   PAGINATION_ACTIVE: '.pagination-page.is-active, .pagination-item.is-active, [aria-current="page"]',
   PAGINATION_PAGES: '.pagination-page, .pagination-item, a[class*="pagination-page"]',
   PAGINATION_NEXT_DISABLED: '.pagination-next.is-disabled, .pagination-arrow.is-disabled, [aria-label*="Nächste"][aria-disabled="true"]',
-  PAGINATION_NEXT_ANCHOR: 'a[rel="next"], a.pagination-next:not(.is-disabled), a[class*="pagination-next"]:not(.is-disabled), a[aria-label*="Nächste"]:not([aria-disabled="true"]), a[aria-label*="Next"]'
+  PAGINATION_NEXT_ANCHOR: 'a[rel="next"], a.pagination-next:not(.is-disabled), a[class*="pagination-next"]:not(.is-disabled), a[aria-label*="Nächste"]:not([aria-disabled="true"]), a[aria-label*="Next"]',
+
+  // Indicators for reduced prices (crossed out old price)
+  REDUCED_PRICE_INDICATORS: [
+    'del',
+    's',
+    'strike',
+    '.text-strike',
+    '.line-through',
+    '[class*="line-through"]',
+    '[style*="line-through"]',
+    '[class*="price-old"]',
+    '[class*="old-price"]',
+    '[class*="price--old"]',
+    '[class*="price_old"]',
+    '[class*="price-discount"]',
+    '[class*="discount-price"]',
+    '[class*="reduced-price"]',
+    '.aditem-main--middle--price-shipping--price-old'
+  ]
 } as const;
 
 export const CONFIG = {
