@@ -98,7 +98,7 @@ export function isCommercialOrTopAd(ad: HTMLElement): boolean {
   const badges = ad.querySelectorAll('span, div, p, label');
   for (const b of Array.from(badges)) {
     const text = b.textContent?.trim().toUpperCase();
-    if (text && SELECTORS.COMMERCIAL_BADGE_TEXTS.includes(text)) {
+    if (text && (SELECTORS.COMMERCIAL_BADGE_TEXTS as readonly string[]).includes(text)) {
       return true;
     }
   }
