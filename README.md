@@ -14,7 +14,7 @@
 
 <br />
 
-[**⚡ 1-Click Direct Install**](https://github.com/USERNAME/kleinanzeigen-plus/releases/latest/download/kleinanzeigen-plus.user.js) • [Architecture](#-architecture--how-it-works) • [Comparison](#-why-this-solution) • [Installation](#-installation) • [Development](#-development)
+[**⚡ 1-Click Direct Install**](https://github.com/USERNAME/kleinanzeigen-plus/releases/latest/download/kleinanzeigen-plus.user.js) • [Features](#-key-features) • [Comparison](#-why-this-solution) • [Installation](#-installation) • [How to Use](#-how-to-use)
 
 </div>
 
@@ -35,25 +35,6 @@ Most existing Kleinanzeigen extensions only apply `display: none` to elements on
 | **Lazy Loading Images** | ❌ Often broken on injected DOM | ✅ **Automatic `data-src` / `srcset` normalization** |
 | **Anti-Bot Rate-Limiting** | ❌ None / Brute force | ✅ **Adaptive throttling (350–650ms)** |
 | **Installation Footprint** | 📦 Heavy extension | 🪶 **Lightweight single-file UserScript (~7 KB gzip)** |
-
----
-
-## 🏗 Architecture & How It Works
-
-```mermaid
-flowchart TD
-    A[User scrolls near bottom] --> B[IntersectionObserver / Scroll Trigger]
-    B --> C{Fetching next page?}
-    C -- Yes --> D[Wait / Throttle]
-    C -- No --> E[Fetcher Engine: Fetch next URL]
-    E --> F[DOMParser: Extract Ad Nodes]
-    F --> G[Deduplication: Check seenAdIds Set]
-    G --> H[Filter Pipeline]
-    H -->|Match Negative Keywords| I[Collapse & Hide Node]
-    H -->|Match Top/Pro Ads| I
-    H -->|Valid Listing| J[Normalize Lazy Images & Append to DOM]
-    J --> K[Update Live Metrics Badge]
-```
 
 ---
 
@@ -94,9 +75,7 @@ Click the link below to install or update the script:
 
 ---
 
-## 🛠 Development
-
-Built with [Vite](https://vitejs.dev/), [TypeScript](https://www.typescriptlang.org/), and [`vite-plugin-monkey`](https://github.com/lisonge/vite-plugin-monkey).
+## 🛠 Local Development
 
 ```bash
 # 1. Clone repository
@@ -112,32 +91,6 @@ pnpm run dev
 # 4. Build for production (outputs to dist/kleinanzeigen-plus.user.js)
 pnpm run build
 ```
-
----
-
-## 🚀 Release Workflow
-
-This repository uses automated **GitHub Actions CI/CD** to build and publish releases:
-
-1. Update version in `package.json` and `vite.config.ts`.
-2. Commit and tag:
-   ```bash
-   git commit -am "chore: release v1.0.1"
-   git tag v1.0.1
-   git push origin main --tags
-   ```
-3. GitHub Actions builds the project and attaches `kleinanzeigen-plus.user.js` directly to the GitHub Release.
-
----
-
-## 📜 Publishing to GreasyFork / OpenUserJS
-
-To publish this script to GreasyFork or OpenUserJS:
-1. Create an account on [GreasyFork.org](https://greasyfork.org/).
-2. Click **Submit a script** $\rightarrow$ choose **Sync script with a repository**.
-3. Point to this GitHub repository: `https://github.com/USERNAME/kleinanzeigen-plus`.
-4. Set the script path to `dist/kleinanzeigen-plus.user.js`.
-5. Every time you push a new release tag on GitHub, GreasyFork will update automatically!
 
 ---
 
