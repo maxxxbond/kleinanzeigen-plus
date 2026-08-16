@@ -1,0 +1,36 @@
+name: 🐛 Bug Report
+description: Report an issue with filtering or infinite scroll
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report an issue!
+  - type: input
+    id: kleinanzeigen-url
+    attributes:
+      label: Kleinanzeigen URL
+      description: What category/search URL were you viewing when the issue occurred?
+      placeholder: https://www.kleinanzeigen.de/s-multimedia-elektronik/c161
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What actually happened?
+    validations:
+      required: true
+  - type: textarea
+    id: console-logs
+    attributes:
+      label: Console Logs (F12)
+      description: Paste any relevant logs from browser Developer Tools (F12 -> Console)
+      render: shell

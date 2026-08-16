@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Kleinanzeigen Filter & Infinite Scroll Styles
+   ========================================================================== */
+
+#ka-filter-ui {
+  background: #ffffff;
+  border: 1px solid #e4e6eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  transition: all 0.2s ease;
+}
+
+.ka-filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ka-filter-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ka-filter-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1c1e21;
+  letter-spacing: -0.2px;
+}
+
+.ka-filter-badge {
+  background: #f0f2f5;
+  color: #65676b;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 1px solid #e4e6eb;
+}
+
+.ka-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ka-filter-toggle input[type="checkbox"] {
+  accent-color: #83b81a;
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+.ka-filter-input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ka-filter-input-group input {
+  flex-grow: 1;
+  padding: 10px 14px;
+  border: 1.5px solid #dcdfe4;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1c1e21;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ka-filter-input-group input:focus {
+  border-color: #83b81a;
+  box-shadow: 0 0 0 3px rgba(131, 184, 26, 0.15);
+}
+
+.ka-btn-primary {
+  background: #83b81a;
+  color: #ffffff;
+  border: none;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.ka-btn-primary:hover {
+  background: #73a216;
+}
+
+.ka-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.ka-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ka-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  background: #f0f4e8;
+  border: 1px solid #d4e5b3;
+  color: #43660d;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  animation: ka-chip-pop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes ka-chip-pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.ka-filter-chip button {
+  background: none;
+  border: none;
+  color: #6d8e2e;
+  font-size: 16px;
+  line-height: 1;
+  margin-left: 6px;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s;
+}
+
+.ka-filter-chip button:hover {
+  color: #d32f2f;
+}
+
+.ka-scroll-status {
+  text-align: center;
+  padding: 24px 0;
+  font-weight: 600;
+  color: #65676b;
+  width: 100%;
+  display: block;
+  clear: both;
+}
+
+.ka-sentinel {
+  height: 20px;
+  width: 100%;
+  display: block;
+  clear: both;
+}
+
+/* ==========================================================================
+   Strict Ad Collapse Rules
+   ========================================================================== */
+
+.ka-filtered-out,
+li.ka-filtered-out,
+article.ka-filtered-out {
+  display: none !important;
+  height: 0px !important;
+  min-height: 0px !important;
+  margin: 0px !important;
+  padding: 0px !important;
+  border: none !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+}
+
+/* CSS-level instant hiding for Pro/Top/Commercial listings */
+.ka-hide-commercial-active li:has([class*="topad"]),
+.ka-hide-commercial-active li:has([class*="is-top"]),
+.ka-hide-commercial-active li:has([class*="badge-top"]),
+.ka-hide-commercial-active li:has([class*="badge--top"]),
+.ka-hide-commercial-active li:has([class*="is-pro"]),
+.ka-hide-commercial-active li:has([class*="badge-pro"]),
+.ka-hide-commercial-active li:has([class*="badge--pro"]),
+.ka-hide-commercial-active li:has(.is-topad),
+.ka-hide-commercial-active li:has(.is-top),
+.ka-hide-commercial-active li:has(.is-pro),
+.ka-hide-commercial-active li.is-topad,
+.ka-hide-commercial-active li.is-top,
+.ka-hide-commercial-active li.is-pro,
+.ka-hide-commercial-active article.is-topad,
+.ka-hide-commercial-active article.is-top,
+.ka-hide-commercial-active article.is-pro,
+.ka-hide-commercial-active article[class*="topad"],
+.ka-hide-commercial-active article[class*="is-top"] {
+  display: none !important;
+  height: 0px !important;
+  min-height: 0px !important;
+  margin: 0px !important;
+  padding: 0px !important;
+  border: none !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+}
