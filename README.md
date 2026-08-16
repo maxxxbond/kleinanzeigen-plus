@@ -4,8 +4,8 @@
 
 **High-performance client-side keyword filtering, commercial ad-blocking, and seamless infinite scrolling with pagination buffering for [Kleinanzeigen.de](https://www.kleinanzeigen.de).**
 
-[![Release](https://img.shields.io/github/v/release/USERNAME/kleinanzeigen-plus?color=83b81a&label=Latest%20Release)](https://github.com/USERNAME/kleinanzeigen-plus/releases/latest)
-[![CI](https://github.com/USERNAME/kleinanzeigen-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/USERNAME/kleinanzeigen-plus/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/maxxxbond/kleinanzeigen-plus?color=83b81a&label=Latest%20Release)](https://github.com/maxxxbond/kleinanzeigen-plus/releases/latest)
+[![CI](https://github.com/maxxxbond/kleinanzeigen-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/maxxxbond/kleinanzeigen-plus/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-Bundled-646CFF?logo=vite)](https://vitejs.dev/)
@@ -14,7 +14,7 @@
 
 <br />
 
-[**⚡ 1-Click Direct Install**](https://github.com/USERNAME/kleinanzeigen-plus/releases/latest/download/kleinanzeigen-plus.user.js) • [Features](#-key-features) • [Comparison](#-why-this-solution) • [Installation](#-installation) • [How to Use](#-how-to-use)
+[**⚡ 1-Click Direct Install**](https://github.com/maxxxbond/kleinanzeigen-plus/releases/latest/download/kleinanzeigen-plus.user.js) • [Features](#-key-features) • [Comparison](#-why-this-solution) • [Installation](#-installation) • [How to Use](#-how-to-use)
 
 </div>
 
@@ -58,7 +58,7 @@ Install a UserScript manager in your browser:
 ### 1-Click Install
 Click the link below to install or update the script:
 
-👉 [**Install Kleinanzeigen Plus UserScript**](https://github.com/USERNAME/kleinanzeigen-plus/releases/latest/download/kleinanzeigen-plus.user.js)
+👉 [**Install Kleinanzeigen Plus UserScript**](https://github.com/maxxxbond/kleinanzeigen-plus/releases/latest/download/kleinanzeigen-plus.user.js)
 
 *(Tampermonkey will open an installation tab. Click **Install**).*
 
@@ -79,7 +79,7 @@ Click the link below to install or update the script:
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/USERNAME/kleinanzeigen-plus.git
+git clone https://github.com/maxxxbond/kleinanzeigen-plus.git
 cd kleinanzeigen-plus
 
 # 2. Install dependencies

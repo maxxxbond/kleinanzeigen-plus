@@ -7,7 +7,7 @@ export default defineConfig({
       entry: 'src/main.ts',
       userscript: {
         name: 'Kleinanzeigen Plus',
-        namespace: 'https://github.com/USERNAME/kleinanzeigen-plus',
+        namespace: 'https://github.com/maxxxbond/kleinanzeigen-plus',
         match: ['*://*.kleinanzeigen.de/*'],
         grant: ['GM_setValue', 'GM_getValue', 'GM_addStyle', 'GM_xmlhttpRequest'],
         version: '1.1.0',

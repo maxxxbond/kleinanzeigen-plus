@@ -10,7 +10,7 @@ Thank you for your interest in contributing! This project is an open-source, cli
 
 2. **Clone and Install**:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/kleinanzeigen-plus.git
+   git clone https://github.com/maxxxbond/kleinanzeigen-plus.git
    cd kleinanzeigen-plus
    pnpm install
    ```
