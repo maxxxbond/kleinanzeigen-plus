@@ -10,7 +10,7 @@ export default defineConfig({
         namespace: 'https://github.com/maxxxbond/kleinanzeigen-plus',
         match: ['*://*.kleinanzeigen.de/*'],
         grant: ['GM_setValue', 'GM_getValue', 'GM_addStyle', 'GM_xmlhttpRequest'],
-        version: '1.1.0',
+        version: '1.2.0',
         description: 'Supercharge Kleinanzeigen with real-time keyword filtering, commercial ad-blocking, and seamless infinite scrolling.',
         author: 'OpenSource',
       },

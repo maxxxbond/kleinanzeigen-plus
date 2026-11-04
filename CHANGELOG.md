@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-11-04
+
+### Added
+- **Filter Presets**: Named sets of negative and positive keywords that switch on automatically when the search URL contains one of the preset's terms (e.g. `fahrrad`, `ebike`). Presets can also be selected manually or turned off, and created, edited and deleted from the control panel.
+- **Positive Keywords**: A preset can require at least one keyword (e.g. `ovp`, `garantie`); listings without any of them are hidden.
+
+### Changed
+- **Keyword Matching**: Keywords now match from a word boundary instead of anywhere in the text (`slim` matches `slimfit`, but `42` no longer matches `420` or `1942`). Size notations are normalized, so `30/34`, `30x34`, `30-34` and `W30 L34` are treated as equal.
+- **Matched Text**: Filters look at the listing title and description only, so prices and town names no longer trigger keywords.
+
+### Fixed
+- **Title & Description Selectors**: Added selectors for the current Kleinanzeigen listing markup (`h3` title, `p.text-onSurfaceSubdued` description).
+
 ## [1.1.0] - 2026-08-17
 
 ### Added

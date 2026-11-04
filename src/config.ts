@@ -45,8 +45,8 @@ export const SELECTORS = {
   ],
 
   // Title and description elements
-  TITLE: '.aditem-main--middle--title, h2, a.ellipsis',
-  DESCRIPTION: '.aditem-main--middle--description, p.aditem-main--middle--description',
+  TITLE: '.aditem-main--middle--title, h2, a.ellipsis, h3',
+  DESCRIPTION: '.aditem-main--middle--description, p.aditem-main--middle--description, p.text-onSurfaceSubdued',
   PRICE: '.aditem-main--middle--price-shipping--price, [class*="price"]',
 
   // Pagination elements

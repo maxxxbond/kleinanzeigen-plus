@@ -45,6 +45,9 @@ Most existing Kleinanzeigen extensions only apply `display: none` to elements on
 3. **🔄 Infinite Scroll with Pagination Buffering:** Pages 2, 3, 4... are fetched in the background as you scroll. If an entire page is filtered out, the engine automatically fetches subsequent pages until valid listings are found.
 4. **🛡️ Duplicate & Loop Protection:** Built-in `Set`-based ad tracking prevents infinite pagination loops on short search result sets.
 5. **💾 Persistent State:** Filter configuration is saved locally via `GM_setValue` / `GM_getValue`.
+6. **🗂 Filter Presets:** Keyword sets that switch on automatically for matching searches — e.g. a bike preset for any search containing `fahrrad` or `ebike`, without affecting your other searches.
+7. **✅ Positive Keywords:** A preset can require at least one keyword (`ovp`, `garantie`), so only matching listings stay visible.
+8. **🔤 Smart Matching:** Keywords match from a word boundary (`slim` → `slimfit`, but `42` ≠ `1942`), size notations like `30x34` / `W30 L34` are normalized to `30/34`, and only the title and description are checked — not prices or town names.
 
 ---
 
@@ -71,7 +74,15 @@ Click the link below to install or update the script:
    - **Hide Pro/Top Ads**: Toggle to hide commercial listings.
    - **Add Negative Keyword**: Type a word and press `Enter` or click `Add`.
    - **Remove Keyword**: Click `×` on any active chip.
-3. Scroll down freely — listings will load infinitely and clean of unwanted results!
+3. **Presets** (below the global keywords):
+   - **Preset selector**: `Auto (by search)` picks the preset whose terms appear in the search URL; `Off` disables presets; or pick one manually.
+   - **Hide if contains**: negative keywords for this preset only.
+   - **Show only if contains one of**: positive keywords — if any are set, listings without them are hidden.
+   - **Auto-activate on searches containing**: terms that switch the preset on in auto mode.
+   - **+ New** / **Delete**: create or remove presets.
+4. Scroll down freely — listings will load infinitely and clean of unwanted results!
+
+> Only the title and the description preview shown in the results list are checked. If a seller mentions the size only in the full ad text, a positive keyword will not find it.
 
 ---
 

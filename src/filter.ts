@@ -1,6 +1,8 @@
 import { getState } from './storage';
 import { SELECTORS } from './config';
 import { AdEvaluationResult } from './types';
+import { resolveActivePreset } from './presets';
+import { normalizeText, containsKeyword } from './match';
 
 /**
  * Extracts a unique string identifier for an ad element
@@ -186,16 +188,37 @@ export function evaluateAd(ad: HTMLElement): AdEvaluationResult {
     return { isFiltered: true, reason: 'not_reduced' };
   }
 
-  // 2. Negative Keyword Filter (scans full text of the listing)
-  const fullText = (ad.innerText || ad.textContent || '').toLowerCase();
+  const preset = resolveActivePreset(state);
+  const text = normalizeText(getAdText(ad));
 
-  for (const kw of state.negativeKeywords) {
-    const trimmed = kw.trim().toLowerCase();
-    if (trimmed && fullText.includes(trimmed)) {
+  // 3. Negative Keyword Filter (global + active preset)
+  const negatives = preset ? [...state.negativeKeywords, ...preset.negativeKeywords] : state.negativeKeywords;
+  for (const kw of negatives) {
+    if (containsKeyword(text, kw)) {
       hideElement(ad);
-      return { isFiltered: true, reason: 'keyword', matchedKeyword: trimmed };
+      return { isFiltered: true, reason: 'keyword', matchedKeyword: kw };
+    }
+  }
+
+  // 4. Positive Keyword Filter (active preset: must contain at least one)
+  if (preset && preset.positiveKeywords.length > 0) {
+    const hasPositive = preset.positiveKeywords.some(kw => containsKeyword(text, kw));
+    if (!hasPositive) {
+      hideElement(ad);
+      return { isFiltered: true, reason: 'no_positive' };
     }
   }
 
   return { isFiltered: false };
+}
+
+/**
+ * Returns the listing's title and description text.
+ * Price and location are left out so "42" does not match "42 €" and keywords do not match town names.
+ */
+export function getAdText(ad: HTMLElement): string {
+  const title = ad.querySelector(SELECTORS.TITLE)?.textContent || '';
+  const description = ad.querySelector(SELECTORS.DESCRIPTION)?.textContent || '';
+  const text = `${title} ${description}`.trim();
+  return text || ad.innerText || ad.textContent || '';
 }
